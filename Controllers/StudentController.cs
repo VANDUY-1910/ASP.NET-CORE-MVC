@@ -21,12 +21,23 @@ public class StudentController : Controller
     return View(students);
   }
 
-  public IActionResult AddStudent()
+    public IActionResult AddStudent()
     {
         return View();
     }
 
- [HttpPost]
+    public IActionResult EditStudent(int id)
+    {
+        var student = _studentService.GetStudentById(id);
+        if (student == null)
+        {
+            return NotFound();
+        }
+
+        return View("AddStudent", student);
+    }
+
+    [HttpPost]
     public IActionResult SaveStudent(Student student)
     {
         if (!ModelState.IsValid)
@@ -37,9 +48,19 @@ public class StudentController : Controller
         if (student.StudentId == 0)
         {
             _studentService.AddNewStudent(student);
-        }else{
-	}
+        }
+        else
+        {
+            _studentService.UpdateStudent(student);
+        }
 
+        return RedirectToAction("Index");
+    }
+
+    [HttpPost]
+    public IActionResult DeleteStudent(int id)
+    {
+        _studentService.DeleteStudent(id);
         return RedirectToAction("Index");
     }
 }

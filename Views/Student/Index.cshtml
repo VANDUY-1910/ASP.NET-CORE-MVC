@@ -18,6 +18,7 @@ else
                 <th>Id</th>
                 <th>Tên</th>
                 <th>Tuổi</th>
+                <th>Thao tác</th>
             </tr>
         </thead>
         <tbody>
@@ -27,6 +28,13 @@ else
                     <td>@s.StudentId</td>
                     <td>@s.Name</td>
                     <td>@s.Age</td>
+                    <td>
+                        <a href="/Student/EditStudent/@s.StudentId" class="btn btn-sm btn-warning">Sửa</a>
+                        <form action="/Student/DeleteStudent/@s.StudentId" method="post" class="d-inline"
+                              onsubmit="return confirm('Bạn có chắc muốn xóa sinh viên này không?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                        </form>
+                    </td>
                 </tr>
             }
         </tbody>

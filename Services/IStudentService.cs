@@ -5,7 +5,10 @@ namespace StudentMVC.Services;
 public interface IStudentService
 {
     List<Student> GetStudentsInStudyAge();
-    void AddNewStudent(Student student);   
+    Student? GetStudentById(int id);
+    void AddNewStudent(Student student);
+    void UpdateStudent(Student student);
+    void DeleteStudent(int id);
 }
 
 

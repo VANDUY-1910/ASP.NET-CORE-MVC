@@ -22,11 +22,23 @@ public class StudentService : IStudentService
             .OrderBy(s => s.Age)
             .ToList();
     }
+    public Student? GetStudentById(int id)
+    {
+        return _studentRepository.GetById(id);
+    }
+
     public void AddNewStudent(Student student)
-{
-    _studentRepository.Add(student);
-}
+    {
+        _studentRepository.Add(student);
+    }
 
+    public void UpdateStudent(Student student)
+    {
+        _studentRepository.Update(student);
+    }
 
-
+    public void DeleteStudent(int id)
+    {
+        _studentRepository.Delete(id);
+    }
 }
